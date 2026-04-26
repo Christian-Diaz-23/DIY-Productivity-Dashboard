@@ -21,7 +21,7 @@ def main():
     timed = df[df["all_day"] == 0].copy()
     timed["duration_hours"] = (timed["end"] - timed["start"]).dt.total_seconds() / 3600
 
-    # Chart 1: Events per day
+   
     events_per_day = df.groupby("date")["id"].count().sort_index()
     plt.figure()
     plt.plot(events_per_day.index, events_per_day.values)
@@ -33,7 +33,7 @@ def main():
     plt.savefig("chart_events_per_day.png", dpi=200)
     plt.close()
 
-    # Chart 2: Busy hours per day
+    
     hours_per_day = timed.groupby("date")["duration_hours"].sum().sort_index()
     plt.figure()
     plt.plot(hours_per_day.index, hours_per_day.values)

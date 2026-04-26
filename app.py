@@ -42,14 +42,14 @@ if df.empty:
     st.warning("No events found in events.db. Run: python fetch_events.py")
     st.stop()
 
-# ---- Filters ----
+
 min_date = df["date"].min()
 max_date = df["date"].max()
 
 st.sidebar.header("Filters")
 date_range = st.sidebar.date_input("Date range", (min_date, max_date))
 
-# Handle single-date selection edge case
+
 if isinstance(date_range, tuple) and len(date_range) == 2:
     start_date, end_date = date_range
 else:
@@ -60,7 +60,7 @@ mask = (df["date"] >= start_date) & (df["date"] <= end_date)
 df_f = df[mask].copy()
 timed_f = timed[(timed["date"] >= start_date) & (timed["date"] <= end_date)].copy()
 
-# ---- Metrics ----
+
 total_events = len(df_f)
 total_hours = float(timed_f["duration_hours"].sum()) if not timed_f.empty else 0.0
 avg_events_day = (df_f.groupby("date")["id"].count().mean()) if total_events else 0.0
@@ -74,7 +74,7 @@ c4.metric("Avg Busy Hours / Day", f"{avg_hours_day:.2f}")
 
 st.divider()
 
-# ---- Charts ----
+
 left, right = st.columns(2)
 
 with left:
@@ -102,7 +102,6 @@ with right:
 
 st.divider()
 
-# ---- Weekday vs Weekend quick insight ----
 st.subheader("Weekday vs Weekend")
 w1, w2 = st.columns(2)
 
@@ -120,7 +119,6 @@ if not timed_f.empty:
 
 st.divider()
 
-# ---- Raw data table ----
 st.subheader("Event Data (Filtered)")
 show_cols = ["summary", "start", "end", "all_day", "weekday"]
 st.dataframe(df_f[show_cols].sort_values("start", ascending=False), use_container_width=True)
