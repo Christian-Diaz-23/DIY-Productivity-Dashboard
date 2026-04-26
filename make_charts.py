@@ -45,7 +45,7 @@ def main():
     plt.savefig("chart_busy_hours_per_day.png", dpi=200)
     plt.close()
 
-    print("✅ Saved charts:")
+    print(" - Saved charts:")
     print(" - chart_events_per_day.png")
     print(" - chart_busy_hours_per_day.png")
 
